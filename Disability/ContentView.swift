@@ -1,56 +1,48 @@
 import SwiftUI
 
-/// Setup flow: registration (1, 1b) → goal (2, 2b).
+enum HomeItem: String, CaseIterable, Identifiable {
+    case toothbrush = "فرشاة الأسنان", soap = "الصابون", toothpaste = "معجون الأسنان"
+    var id: Self { self }
+}
+
+enum Gender: String, CaseIterable { case boy = "ولد", girl = "بنت" }
+
+@Observable final class ChildProfile {
+    var name = ""
+    var gender: Gender?
+    var photo: UIImage?
+    var environment = "دورة المياه"
+    var item = HomeItem.toothbrush
+    var repetitions = 5
+    var canContinue: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && gender != nil }
+}
+
+/// Setup flow: registration (1, 1b) → goal (2, 2b) → stages (not built yet).
 struct ContentView: View {
     @State private var profile = ChildProfile()
-    @State private var path: [Step] = []
-
-    enum Step: Hashable {
-        case goal
-        case started
-    }
+    @State private var path: [Int] = []
 
     var body: some View {
         NavigationStack(path: $path) {
-            RegistrationView(profile: profile) {
-                path.append(.goal)
-            }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Step.self) { step in
-                switch step {
-                case .goal:
-                    GoalView(profile: profile) {
-                        path.append(.started)
+            RegistrationView(profile: profile) { path.append(1) }
+                .navigationDestination(for: Int.self) { step in
+                    Group {
+                        if step == 1 {
+                            GoalView(profile: profile) { path.append(2) }
+                        } else {
+                            VStack(spacing: 16) {
+                                ItemArt(item: profile.item, size: 140)
+                                Text("هدف \(profile.name): \(profile.item.rawValue)").font(.pageTitle)
+                                Text("\(profile.environment) · \(profile.repetitions) مرات").foregroundStyle(Color.muted)
+                            }
+                        }
                     }
                     .toolbar(.hidden, for: .navigationBar)
-                case .started:
-                    StagesPlaceholder(profile: profile)
                 }
-            }
+                .toolbar(.hidden, for: .navigationBar)
         }
-        .tint(AppColor.navy)
+        .foregroundStyle(Color.navy)
         .environment(\.layoutDirection, .rightToLeft)
         .environment(\.locale, Locale(identifier: "ar"))
     }
-}
-
-/// Stand-in until the stage screens are coded.
-private struct StagesPlaceholder: View {
-    let profile: ChildProfile
-
-    var body: some View {
-        VStack(spacing: 16) {
-            ItemArt(item: profile.item, size: 140)
-            Text("هدف \(profile.name): \(profile.item.title)")
-                .font(AppFont.title)
-            Text("\(profile.environment) · \(profile.repetitions) مرات")
-                .font(AppFont.body)
-                .foregroundStyle(AppColor.secondaryText)
-        }
-        .foregroundStyle(AppColor.navy)
-    }
-}
-
-#Preview(traits: .landscapeLeft) {
-    ContentView()
 }
