@@ -1,0 +1,450 @@
+{
+  "highlight_color": "#DD88C1",
+  "objects": [
+    {
+      "id": "toothbrush",
+      "environment": "bathroom",
+      "stages": [
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "s1.mp3",
+              "items": [
+                {
+                  "image": "toothbrush.tiff"
+                }
+              ],
+              "text": "هذه فرشاة أسنان.. فرشاة أسنان"
+            },
+            {
+              "type": "grid",
+              "highlight_seconds": 5,
+              "items": [
+                {
+                  "image": "toothbrush.tiff",
+                  "audio": "s1.mp3"
+                },
+                {
+                  "image": "orangetoothbrush.tiff",
+                  "audio": "s1.mp3"
+                },
+                {
+                  "image": "pinktoothbrush.png",
+                  "audio": "s1.mp3"
+                },
+                {
+                  "image": "purpletoothbrush.png",
+                  "audio": "s1.mp3"
+                }
+              ]
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothbrush_activity1",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "s2.mp3",
+              "items": [
+                {
+                  "image": "bathroom.jpg"
+                },
+                {
+                  "image": "sink.jpg"
+                },
+                {
+                  "image": "sinkWithtoothbrush.jpg",
+                  "highlight": {
+                    "x": 0.17,
+                    "y": 0.325,
+                    "size": 0.32
+                  }
+                }
+              ],
+              "text": "الفرشاة توجد في دورة المياه"
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothbrush_activity2",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "toothbrush_step1.mp3",
+              "items": [
+                {
+                  "image": "stepone.jpg"
+                }
+              ]
+            },
+            {
+              "type": "images",
+              "audio": "toothbrush_step2.mp3",
+              "items": [
+                {
+                  "image": "steptwo.jpg"
+                }
+              ]
+            },
+            {
+              "type": "images",
+              "audio": "toothbrush_step3.mp3",
+              "items": [
+                {
+                  "image": "stepthree.jpg"
+                }
+              ]
+            },
+            {
+              "type": "images",
+              "audio": "toothbrush_step4.mp3",
+              "items": [
+                {
+                  "image": "stepfour.jpg"
+                }
+              ]
+            },
+            {
+              "type": "audio",
+              "audio": "go_brush.mp3",
+              "text": "هيا نشاهد كيف نفرّش أسناننا"
+            },
+            {
+              "type": "video",
+              "video": "brushingTeeth.mp4"
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothbrush_activity3",
+              "type": "placeholder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soap",
+      "environment": "bathroom",
+      "stages": [
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "soap.mp3",
+              "items": [
+                {
+                  "image": "soap.png"
+                }
+              ],
+              "text": "هذا صابون.. صابون"
+            },
+            {
+              "type": "grid",
+              "highlight_seconds": 5,
+              "items": [
+                {
+                  "image": "brownsoap.png",
+                  "audio": "soap.mp3"
+                },
+                {
+                  "image": "orangesoap.png",
+                  "audio": "soap.mp3"
+                },
+                {
+                  "image": "purplesoap.png",
+                  "audio": "soap.mp3"
+                },
+                {
+                  "image": "soap.png",
+                  "audio": "soap.mp3"
+                }
+              ]
+            }
+          ],
+          "activities": [
+            {
+              "id": "soap_activity1",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "soapinbathroom.mp3",
+              "items": [
+                {
+                  "image": "bathroom.jpg"
+                },
+                {
+                  "image": "sink.jpg"
+                },
+                {
+                  "image": "sinkWithhandSoap.jpg",
+                  "highlight": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.25
+                  }
+                }
+              ],
+              "text": "الصابون يوجد في دورة المياه"
+            }
+          ],
+          "activities": [
+            {
+              "id": "soap_activity2",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "stepone.mp3",
+              "items": [
+                {
+                  "image": "stepone.jpg"
+                }
+              ],
+              "text": "أولاً نبلل أيدينا بالماء"
+            },
+            {
+              "type": "images",
+              "audio": "steptwo.mp3",
+              "items": [
+                {
+                  "image": "steptwo.jpg"
+                }
+              ],
+              "text": "ثانياً نضع الصابون على أيدينا"
+            },
+            {
+              "type": "images",
+              "audio": "stepthree.mp3",
+              "items": [
+                {
+                  "image": "stepthree.jpg"
+                }
+              ],
+              "text": "ثالثاً نفرك أيدينا جيداً"
+            },
+            {
+              "type": "images",
+              "audio": "soap_step4.mp3",
+              "items": [
+                {
+                  "image": "soap_step4.jpg"
+                }
+              ],
+              "text": "رابعاً نشطف أيدينا بالماء"
+            },
+            {
+              "type": "audio",
+              "audio": "letuswashhands.mp3",
+              "text": "هيا نشاهد كيف نغسل أيدينا"
+            },
+            {
+              "type": "video",
+              "video": "washingHands.mp4"
+            }
+          ],
+          "activities": [
+            {
+              "id": "soap_activity3",
+              "type": "placeholder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toothpaste",
+      "environment": "bathroom",
+      "stages": [
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "toothpaste.mp3",
+              "items": [
+                {
+                  "image": "toothpaste.png"
+                }
+              ],
+              "text": "هذا معجون أسنان.. معجون أسنان"
+            },
+            {
+              "type": "grid",
+              "highlight_seconds": 5,
+              "items": [
+                {
+                  "image": "toothpaste.png",
+                  "audio": "toothpaste.mp3"
+                },
+                {
+                  "image": "redtoothpaste.png",
+                  "audio": "toothpaste.mp3"
+                },
+                {
+                  "image": "pinktoothpaste.png",
+                  "audio": "toothpaste.mp3"
+                },
+                {
+                  "image": "greentoothpaste.png",
+                  "audio": "toothpaste.mp3"
+                }
+              ]
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothpaste_activity1",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "toothpasteinbathroom.mp3",
+              "items": [
+                {
+                  "image": "bathroom.jpg"
+                },
+                {
+                  "image": "sink.jpg"
+                },
+                {
+                  "image": "sinkWithToothpaste.jpg",
+                  "highlight": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.25
+                  }
+                }
+              ],
+              "text": "معجون الأسنان يوجد في دورة المياه"
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothpaste_activity2",
+              "type": "placeholder"
+            }
+          ]
+        },
+        {
+          "screens": [
+            {
+              "type": "images",
+              "audio": "stepone.mp3",
+              "items": [
+                {
+                  "image": "stepone.jpg"
+                }
+              ],
+              "text": "أولاً نفتح غطاء المعجون"
+            },
+            {
+              "type": "images",
+              "audio": "steptwo.mp3",
+              "items": [
+                {
+                  "image": "steptwo.jpg"
+                }
+              ],
+              "text": "ثانياً نضغط كمية صغيرة على الفرشاة"
+            },
+            {
+              "type": "images",
+              "audio": "stepthree.mp3",
+              "items": [
+                {
+                  "image": "stepthree.jpg"
+                }
+              ],
+              "text": "ثالثاً نغلق غطاء المعجون"
+            },
+            {
+              "type": "images",
+              "audio": "toothpaste_step4.mp3",
+              "items": [
+                {
+                  "image": "toothpaste_step4.jpg"
+                }
+              ],
+              "text": "رابعاً نعيد المعجون إلى مكانه"
+            },
+            {
+              "type": "audio",
+              "audio": "letususepaste.mp3",
+              "text": "هيا نشاهد كيف نضع المعجون على الفرشاة"
+            },
+            {
+              "type": "video",
+              "video": "usingToothpaste.mp4"
+            }
+          ],
+          "activities": [
+            {
+              "id": "toothpaste_activity3",
+              "type": "placeholder"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "divider": {
+    "seconds": 4,
+    "background": "#A4CB7C",
+    "grid": "#D6E085",
+    "items": [
+      {
+        "image": "deco star.png",
+        "x": 0.18,
+        "y": 0.34,
+        "width": 0.15,
+        "motion": "spin"
+      },
+      {
+        "image": "deco wave.png",
+        "x": 0.86,
+        "y": 0.17,
+        "width": 0.28,
+        "motion": "wiggle"
+      },
+      {
+        "image": "deco spiral.png",
+        "x": 0.15,
+        "y": 0.8,
+        "width": 0.3,
+        "motion": "wiggle"
+      },
+      {
+        "image": "deco rainbow.png",
+        "x": 0.8,
+        "y": 0.83,
+        "width": 0.17,
+        "motion": "bounce"
+      }
+    ]
+  }
+}
