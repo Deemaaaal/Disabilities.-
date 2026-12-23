@@ -11,6 +11,9 @@
     ],
   },
   "files": [
+    { "path": "Frame1.swift", "target-membership": [ "Disability/compile-sources" ] },
+    { "path": "Frame2.swift", "target-membership": [ "Disability/compile-sources" ] },
+    { "path": "Frame3.swift", "target-membership": [ "Disability/compile-sources" ] },
     { "kind": "folder", "path": "Disability", "target-membership": [ "Disability" ] },
     {
       "kind": "group",
