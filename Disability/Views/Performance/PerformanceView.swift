@@ -85,7 +85,9 @@ struct PerformanceView: View {
             }
             Text(stage.title)
                 .font(.system(size: 16, weight: .semibold))
+                .lineLimit(1).minimumScaleFactor(0.7)
         }
+        .padding(.horizontal, 10)
         .foregroundStyle(Color.appInk)
         .frame(maxWidth: .infinity)
         .frame(height: 48)

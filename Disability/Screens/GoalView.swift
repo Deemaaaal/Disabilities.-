@@ -5,14 +5,15 @@ struct GoalView: View {
     @Bindable var profile: ChildProfile
     var isEditing = false
     var onStart: () -> Void
+    @State private var screen = CGSize.zero
     @State private var picking = false
     @State private var custom = 7
 
     var body: some View {
-        VStack(spacing: 28) {
+        ScrollView {
             PatternHeader { PhotoRing(photo: profile.photo).accessibilityLabel("صورة \(profile.name)") }
 
-            HStack(alignment: .top, spacing: 32) {
+            layout {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("البيئة المنزلية").font(.heading)
                     Tile(on: true, action: {}) { Text(profile.environment).padding(.horizontal, 26).frame(height: 56) }.fixedSize()
@@ -29,8 +30,8 @@ struct GoalView: View {
                     HStack(spacing: 14) {
                         ForEach(HomeItem.allCases) { item in
                             Tile(on: profile.item == item, off: .white, action: { profile.item = item }) {
-                                VStack(spacing: 12) { ItemArt(item: item, size: 84); Text(item.rawValue).font(.itemName) }
-                                    .frame(height: 170)
+                                VStack(spacing: 12) { ItemArt(item: item, size: isTall ? 120 : 84); Text(item.rawValue).font(.itemName) }
+                                    .frame(height: isTall ? 220 : 170)
                             }
                             .accessibilityLabel(item.rawValue)
                         }
@@ -39,16 +40,21 @@ struct GoalView: View {
                 }
             }
             .foregroundStyle(Color.navy)
-            .padding(.horizontal, 40)
+            .frame(maxWidth: isTall ? 800 : .infinity).padding(.horizontal, 40).padding(.vertical, 20)
 
-            Button(isEditing ? "حفظ" : "ابدأ", action: onStart).buttonStyle(PrimaryButton()).frame(maxWidth: 360)
-            Spacer()
+            Button(isEditing ? "حفظ" : "ابدأ", action: onStart).buttonStyle(PrimaryButton()).frame(maxWidth: 360).padding(.bottom, 20)
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .readScreen($screen)
         .ignoresSafeArea(edges: .top)
     }
 
     private var isCustom: Bool { ![5, 10].contains(profile.repetitions) }
-
+    /// iPad held upright: the items go under the count instead of beside it.
+    private var isTall: Bool { screen.height > screen.width }
+    private var layout: AnyLayout {
+        isTall ? AnyLayout(VStackLayout(alignment: .leading, spacing: 32)) : AnyLayout(HStackLayout(alignment: .top, spacing: 32))
+    }
 
     /// Screen 2b: − / + and تم.
     private var countPicker: some View {

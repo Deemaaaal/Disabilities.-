@@ -20,6 +20,11 @@ extension Font {
 extension View {
     /// Light grey rounded fill used behind fields, panels and the count bar.
     func panel(_ radius: CGFloat = 18) -> some View { background(Color.field, in: .rect(cornerRadius: radius)) }
+
+    /// Keeps `size` equal to the whole screen (the keyboard doesn't change it), so pages can fit every iPad.
+    func readScreen(_ size: Binding<CGSize>) -> some View {
+        background(Color.clear.ignoresSafeArea().onGeometryChange(for: CGSize.self) { $0.size } action: { size.wrappedValue = $0 })
+    }
 }
 
 struct PrimaryButton: ButtonStyle {

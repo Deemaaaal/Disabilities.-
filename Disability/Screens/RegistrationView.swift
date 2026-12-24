@@ -6,6 +6,7 @@ struct RegistrationView: View {
     @Bindable var profile: ChildProfile
     var isEditing = false
     var onNext: () -> Void
+    @State private var screen = CGSize.zero
     @State private var source: Source?
     @State private var libraryItem: PhotosPickerItem?
 
@@ -46,6 +47,7 @@ struct RegistrationView: View {
             .frame(maxWidth: 640).padding(.horizontal, 32).padding(.vertical, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .readScreen($screen)
         .ignoresSafeArea(edges: .top)
         .photosPicker(isPresented: binding(.library), selection: $libraryItem, matching: .images)
         .task(id: libraryItem) {
@@ -66,7 +68,7 @@ struct RegistrationView: View {
             HStack(spacing: 16) {
                 ForEach(options, id: \.self) { option in
                     Tile(on: picked.wrappedValue == option, action: { picked.wrappedValue = option }) {
-                        Text(option.rawValue).font(.choice).frame(height: 80)
+                        Text(option.rawValue).font(.choice).frame(height: min(max((screen.height - 636) / 2, 54), 110))
                     }
                 }
             }
