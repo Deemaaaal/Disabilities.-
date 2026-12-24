@@ -3,11 +3,7 @@ import SwiftUI
 extension Color {
     static let leaf = Color(hex: 0x99CC72), rose = Color(hex: 0xDD88C1), sun = Color(hex: 0xFFF183)
     static let sky = Color(hex: 0x407ADD), navy = Color(hex: 0x1C2233), field = Color(hex: 0xE9EBF2)
-    static let muted = Color(hex: 0x5E6577), gridLine = Color(hex: 0xE6E77A)
-
-    init(hex: UInt32) {
-        self.init(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
-    }
+    static let muted = Color(hex: 0x5E6577), gridLine = Color(hex: 0xE6E77A), alert = Color(hex: 0xB3261E)
 }
 
 extension Font {
@@ -36,7 +32,7 @@ struct PrimaryButton: ButtonStyle {
     }
 }
 
-/// Selectable tile: green when on, used for gender, place, count and items.
+/// Selectable tile: green when on, used for gender, level, place, count and items.
 struct Tile<Label: View>: View {
     var on: Bool
     var off = Color.field

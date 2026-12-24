@@ -1,9 +1,10 @@
 import SwiftUI
 import PhotosUI
 
-/// Screens 1 and 1b: the child's photo, name and gender.
+/// Screens 1 and 1b: the child's photo, name, gender and level.
 struct RegistrationView: View {
     @Bindable var profile: ChildProfile
+    var isEditing = false
     var onNext: () -> Void
     @State private var source: Source?
     @State private var libraryItem: PhotosPickerItem?
@@ -11,7 +12,7 @@ struct RegistrationView: View {
     enum Source { case library, camera, files }
 
     var body: some View {
-        VStack(spacing: 0) {
+        ScrollView {
             PatternHeader {
                 Menu {
                     Button("مكتبة الصور", systemImage: "photo.on.rectangle") { source = .library }
@@ -30,23 +31,21 @@ struct RegistrationView: View {
                     TextField("اسم الطفل", text: $profile.name)
                 }
                 .padding(.horizontal, 22).frame(height: 64).panel()
-                Text("الجنس").font(.heading).padding(.top, 10)
-                HStack(spacing: 16) {
-                    ForEach(Gender.allCases, id: \.self) { g in
-                        Tile(on: profile.gender == g, action: { profile.gender = g }) {
-                            Text(g.rawValue).font(.choice).frame(height: 100)
-                        }
-                    }
+                if !profile.name.isEmpty && !profile.nameIsValid {
+                    Text("اكتب الاسم بحروف عربية فقط، بدون أرقام أو رموز").font(.itemName).foregroundStyle(Color.alert)
                 }
-                Button(action: onNext) { Text("التالي ") + Text(Image(systemName: "arrow.left")) }
+                choice("الجنس", Gender.allCases, $profile.gender)
+                choice("المستوى", Level.allCases, $profile.level)
+                Text(profile.missing.isEmpty ? " " : "المطلوب: " + profile.missing.joined(separator: "، "))
+                    .font(.itemName).foregroundStyle(Color.muted).frame(maxWidth: .infinity)
+                Button(action: onNext) { isEditing ? Text("حفظ") : Text("التالي \(Image(systemName: "arrow.left"))") }
                     .buttonStyle(PrimaryButton())
-                    .disabled(!profile.canContinue).opacity(profile.canContinue ? 1 : 0.5)
-                    .padding(.top, 36)
+                    .disabled(!profile.missing.isEmpty).opacity(profile.missing.isEmpty ? 1 : 0.5)
             }
             .foregroundStyle(Color.navy)
-            .frame(maxWidth: 640).padding(32)
-            Spacer()
+            .frame(maxWidth: 640).padding(.horizontal, 32).padding(.vertical, 16)
         }
+        .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(edges: .top)
         .photosPicker(isPresented: binding(.library), selection: $libraryItem, matching: .images)
         .task(id: libraryItem) {
@@ -58,6 +57,21 @@ struct RegistrationView: View {
             defer { url.stopAccessingSecurityScopedResource() }
             if let data = try? Data(contentsOf: url) { profile.photo = UIImage(data: data) }
         }
+    }
+
+    /// A title with a row of tiles; tapping one selects it.
+    private func choice<T: RawRepresentable<String> & Hashable>(_ title: String, _ options: [T], _ picked: Binding<T?>) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(title).font(.heading)
+            HStack(spacing: 16) {
+                ForEach(options, id: \.self) { option in
+                    Tile(on: picked.wrappedValue == option, action: { picked.wrappedValue = option }) {
+                        Text(option.rawValue).font(.choice).frame(height: 80)
+                    }
+                }
+            }
+        }
+        .padding(.top, 6)
     }
 
     private func binding(_ s: Source) -> Binding<Bool> {
