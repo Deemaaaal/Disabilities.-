@@ -3,6 +3,7 @@ import SwiftUI
 /// Screens 2 and 2b: place, object and number of repetitions.
 struct GoalView: View {
     @Bindable var profile: ChildProfile
+    var isEditing = false
     var onStart: () -> Void
     @State private var picking = false
     @State private var custom = 7
@@ -40,7 +41,7 @@ struct GoalView: View {
             .foregroundStyle(Color.navy)
             .padding(.horizontal, 40)
 
-            Button("ابدأ", action: onStart).buttonStyle(PrimaryButton()).frame(maxWidth: 360)
+            Button(isEditing ? "حفظ" : "ابدأ", action: onStart).buttonStyle(PrimaryButton()).frame(maxWidth: 360)
             Spacer()
         }
         .ignoresSafeArea(edges: .top)
