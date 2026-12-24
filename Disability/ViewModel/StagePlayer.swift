@@ -18,7 +18,7 @@ final class StagePlayer: ObservableObject {
     private var speaker: AVAudioPlayer?
 
     // How many times each screen plays. Later this comes from the user.
-    var repeatCount = 2
+    var repeatCount = 1
 
     func run(objectID: String) async {
         try? AVAudioSession.sharedInstance().setCategory(.playback)
@@ -48,6 +48,7 @@ final class StagePlayer: ObservableObject {
             case .images: await playImages(screen)
             case .grid: await playGrid(screen)
             case .video: await playVideo(screen)
+            case .audio: await pause(startVoice(screen.audio) + 0.5)
             }
         }
     }

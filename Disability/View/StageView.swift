@@ -11,7 +11,6 @@ struct StageView: View {
             content
         }
         .contentShape(Rectangle())
-        // hold for 2 seconds: adult settings
         .onLongPressGesture(minimumDuration: 2) { showSettings = true }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .statusBarHidden()

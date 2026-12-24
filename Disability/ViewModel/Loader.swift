@@ -7,8 +7,7 @@ struct LearningObject: Decodable { let id: String; let stages: [Stage] }
 struct Stage: Decodable { let screens: [StageScreen]; let activities: [Activity] }
 struct Activity: Decodable { let id: String; let type: String }
 
-enum ScreenType: String, Decodable { case images, grid, video }
-
+enum ScreenType: String, Decodable { case images, grid, video, audio }
 struct StageScreen: Decodable {
     let type: ScreenType
     let items: [Picture]?

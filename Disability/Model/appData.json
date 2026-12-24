@@ -9,10 +9,10 @@
           "screens": [
             {
               "type": "images",
-              "audio": "s1.mp3",
+              "audio": "toothbrush.mp3",
               "items": [
                 {
-                  "image": "toothbrush.tiff"
+                  "image": "toothbrush.jpeg"
                 }
               ],
               "text": "هذه فرشاة أسنان.. فرشاة أسنان"
@@ -22,20 +22,20 @@
               "highlight_seconds": 5,
               "items": [
                 {
-                  "image": "toothbrush.tiff",
-                  "audio": "s1.mp3"
+                  "image": "toothbrush.jpeg",
+                  "audio": "toothbrush.mp3"
                 },
                 {
-                  "image": "orangetoothbrush.tiff",
-                  "audio": "s1.mp3"
+                  "image": "blacktoothbrush.jpeg",
+                  "audio": "toothbrush.mp3"
                 },
                 {
-                  "image": "pinktoothbrush.png",
-                  "audio": "s1.mp3"
+                  "image": "purpletoothbrush.jpeg",
+                  "audio": "toothbrush.mp3"
                 },
                 {
-                  "image": "purpletoothbrush.png",
-                  "audio": "s1.mp3"
+                  "image": "yellowtoothbrush.jpeg",
+                  "audio": "toothbrush.mp3"
                 }
               ]
             }
@@ -51,7 +51,7 @@
           "screens": [
             {
               "type": "images",
-              "audio": "s2.mp3",
+              "audio": "toothbrushinbathroom.mp3",
               "items": [
                 {
                   "image": "bathroom.jpg"
@@ -85,7 +85,7 @@
               "audio": "toothbrush_step1.mp3",
               "items": [
                 {
-                  "image": "stepone.jpg"
+                  "image": "brushstepone.jpg"
                 }
               ]
             },
@@ -94,7 +94,7 @@
               "audio": "toothbrush_step2.mp3",
               "items": [
                 {
-                  "image": "steptwo.jpg"
+                  "image": "brushsteptwo.jpg"
                 }
               ]
             },
@@ -103,7 +103,7 @@
               "audio": "toothbrush_step3.mp3",
               "items": [
                 {
-                  "image": "stepthree.jpg"
+                  "image": "brushstepthree.jpg"
                 }
               ]
             },
@@ -112,7 +112,7 @@
               "audio": "toothbrush_step4.mp3",
               "items": [
                 {
-                  "image": "stepfour.jpg"
+                  "image": "brushstepfour.jpg"
                 }
               ]
             },
@@ -146,7 +146,7 @@
               "audio": "soap.mp3",
               "items": [
                 {
-                  "image": "soap.png"
+                  "image": "soap.tiff"
                 }
               ],
               "text": "هذا صابون.. صابون"
@@ -156,19 +156,19 @@
               "highlight_seconds": 5,
               "items": [
                 {
-                  "image": "brownsoap.png",
+                  "image": "brownsoap.tiff",
                   "audio": "soap.mp3"
                 },
                 {
-                  "image": "orangesoap.png",
+                  "image": "orangesoap.jpeg",
                   "audio": "soap.mp3"
                 },
                 {
-                  "image": "purplesoap.png",
+                  "image": "purplesoap.tiff",
                   "audio": "soap.mp3"
                 },
                 {
-                  "image": "soap.png",
+                  "image": "soap.tiff",
                   "audio": "soap.mp3"
                 }
               ]
@@ -194,7 +194,7 @@
                   "image": "sink.jpg"
                 },
                 {
-                  "image": "sinkWithhandSoap.jpg",
+                  "image": "sinkWithhandSoap.png",
                   "highlight": {
                     "x": 0.5,
                     "y": 0.5,
@@ -216,43 +216,33 @@
           "screens": [
             {
               "type": "images",
-              "audio": "stepone.mp3",
+              "audio": "soapstepone.mp3",
               "items": [
                 {
-                  "image": "stepone.jpg"
+                  "image": "soapstepone.tiff"
                 }
               ],
               "text": "أولاً نبلل أيدينا بالماء"
             },
             {
               "type": "images",
-              "audio": "steptwo.mp3",
+              "audio": "soapsteptwo.mp3",
               "items": [
                 {
-                  "image": "steptwo.jpg"
+                  "image": "soapsteptwo.tiff"
                 }
               ],
               "text": "ثانياً نضع الصابون على أيدينا"
             },
             {
               "type": "images",
-              "audio": "stepthree.mp3",
+              "audio": "soapstepthree.mp3",
               "items": [
                 {
-                  "image": "stepthree.jpg"
+                  "image": "soapstepthree.tiff"
                 }
               ],
               "text": "ثالثاً نفرك أيدينا جيداً"
-            },
-            {
-              "type": "images",
-              "audio": "soap_step4.mp3",
-              "items": [
-                {
-                  "image": "soap_step4.jpg"
-                }
-              ],
-              "text": "رابعاً نشطف أيدينا بالماء"
             },
             {
               "type": "audio",
@@ -284,7 +274,7 @@
               "audio": "toothpaste.mp3",
               "items": [
                 {
-                  "image": "toothpaste.png"
+                  "image": "toothpaste.tiff"
                 }
               ],
               "text": "هذا معجون أسنان.. معجون أسنان"
@@ -294,7 +284,7 @@
               "highlight_seconds": 5,
               "items": [
                 {
-                  "image": "toothpaste.png",
+                  "image": "toothpaste.tiff",
                   "audio": "toothpaste.mp3"
                 },
                 {
@@ -332,7 +322,7 @@
                   "image": "sink.jpg"
                 },
                 {
-                  "image": "sinkWithToothpaste.jpg",
+                  "image": "sinkWithToothpaste.tiff",
                   "highlight": {
                     "x": 0.5,
                     "y": 0.5,
@@ -354,43 +344,33 @@
           "screens": [
             {
               "type": "images",
-              "audio": "stepone.mp3",
+              "audio": "pastestepone.mp3",
               "items": [
                 {
-                  "image": "stepone.jpg"
+                  "image": "pastestepone.tiff"
                 }
               ],
               "text": "أولاً نفتح غطاء المعجون"
             },
             {
               "type": "images",
-              "audio": "steptwo.mp3",
+              "audio": "pastesteptwo.mp3",
               "items": [
                 {
-                  "image": "steptwo.jpg"
+                  "image": "pastesteptwo.jpg"
                 }
               ],
               "text": "ثانياً نضغط كمية صغيرة على الفرشاة"
             },
             {
               "type": "images",
-              "audio": "stepthree.mp3",
+              "audio": "pastestepthree.mp3",
               "items": [
                 {
-                  "image": "stepthree.jpg"
+                  "image": "pastestepthree.tiff"
                 }
               ],
               "text": "ثالثاً نغلق غطاء المعجون"
-            },
-            {
-              "type": "images",
-              "audio": "toothpaste_step4.mp3",
-              "items": [
-                {
-                  "image": "toothpaste_step4.jpg"
-                }
-              ],
-              "text": "رابعاً نعيد المعجون إلى مكانه"
             },
             {
               "type": "audio",
