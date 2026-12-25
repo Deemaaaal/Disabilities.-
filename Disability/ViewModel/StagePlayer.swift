@@ -21,7 +21,6 @@ final class StagePlayer: ObservableObject {
     private var solved = false
 
     func run(profile: ChildProfile, finished: () -> Void) async {
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
         let data: AppData
         do { data = try DataLoader.load() }
         catch { media = .message("JSON problem: \(error)"); return }

@@ -81,7 +81,6 @@ struct AppFlowView: View {
     private func playLetsGo() {
         let name = profile.gender == .girl ? "letsgogirl.mp3" : "letsgoboy.mp3"
         guard let url = DataLoader.fileURL(name) else { return }
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
         speaker = try? AVAudioPlayer(contentsOf: url)
         speaker?.play()
     }
