@@ -7,6 +7,7 @@ struct AppFlowView: View {
     @State private var profile: ChildProfile
     @State private var route: Route
     @State private var speaker: AVAudioPlayer?
+    @Environment(\.scenePhase) private var scenePhase
 
     // skip registration and goal if they were saved before
     init() {
@@ -21,6 +22,13 @@ struct AppFlowView: View {
             .environment(profile)
             .environment(\.layoutDirection, .rightToLeft)
             .preferredColorScheme(.light)
+            .onChange(of: scenePhase) { _, phase in
+                // no sound once the app leaves the screen
+                if phase == .background {
+                    speaker?.stop()
+                    Task { await AudioSession.deactivate() }
+                }
+            }
     }
 
     @ViewBuilder private var screen: some View {
@@ -35,7 +43,7 @@ struct AppFlowView: View {
                 ChildAvatarView(uiImage: profile.photo).frame(width: 320, height: 320)
             }
             .onTapGesture { route = .stages }
-            .onAppear(perform: playLetsGo)
+            .task { await playLetsGo() }
             .onDisappear { speaker?.stop() }
         case .stages:
             StageView(profile: profile,
@@ -78,9 +86,11 @@ struct AppFlowView: View {
     }
 
     // "let's go" voice on the screen with the child's photo
-    private func playLetsGo() {
+    private func playLetsGo() async {
         let name = profile.gender == .girl ? "letsgogirl.mp3" : "letsgoboy.mp3"
         guard let url = DataLoader.fileURL(name) else { return }
+        await AudioSession.activate()
+        if Task.isCancelled { return }
         speaker = try? AVAudioPlayer(contentsOf: url)
         speaker?.play()
     }
