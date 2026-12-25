@@ -1,0 +1,83 @@
+{
+  "toothbrush_activity1": {
+    "image": "toothbrush.jpeg",
+    "answer": "toothbrush.jpeg",
+    "wrong": [
+      "Glasses.png",
+      " Pencil .png"
+    ],
+    "question_audio": "whichbrush.mp3"
+  },
+  "toothbrush_activity2": {
+    "image": "toothbrush.jpeg",
+    "answer": "bathroom.jpg",
+    "wrong": [
+      "bedroom.jpg",
+      "kitchen.jpg"
+    ],
+    "question_audio": "wherebrush.mp3"
+  },
+  "toothbrush_activity3": {
+    "image": "sinkWithtoothbrush.jpg",
+    "answer": "toothbrush.jpeg",
+    "wrong": [
+      "soap.tiff",
+      "toothpaste.tiff"
+    ],
+    "question_audio": "brushscenario.mp3"
+  },
+  "soap_activity1": {
+    "image": "soap.tiff",
+    "answer": "soap.tiff",
+    "wrong": [
+      " Pencil .png",
+      "hair_brush.png"
+    ],
+    "question_audio": "where_is_soap.mp3"
+  },
+  "soap_activity2": {
+    "image": "soap.tiff",
+    "answer": "bathroom.jpg",
+    "wrong": [
+      "bedroom.jpg",
+      "kitchen.jpg"
+    ],
+    "question_audio": "place_soap.mp3"
+  },
+  "soap_activity3": {
+    "image": "sinkWithhandSoap.png",
+    "answer": "soap.tiff",
+    "wrong": [
+      "toothbrush.jpeg",
+      "toothpaste.tiff"
+    ],
+    "question_audio": "hand_dirty.mp3"
+  },
+  "toothpaste_activity1": {
+    "image": "toothpaste.tiff",
+    "answer": "toothpaste.tiff",
+    "wrong": [
+      "spoon.png",
+      "Glasses.png"
+    ],
+    "question_audio": "whichpaste.mp3"
+  },
+  "toothpaste_activity2": {
+    "image": "toothpaste.tiff",
+    "answer": "bathroom.jpg",
+    "wrong": [
+      "bedroom.jpg",
+      "kitchen.jpg"
+    ],
+    "question_audio": "placepaste.mp3"
+  },
+  "toothpaste_activity3": {
+    "image": "sinkWithToothpaste.tiff",
+    "answer": "toothpaste.tiff",
+    "wrong": [
+      "toothbrush.jpeg",
+      "soap.tiff"
+    ],
+    "question_audio": "whatpaste.mp3"
+  }
+}

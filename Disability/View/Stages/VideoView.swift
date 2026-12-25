@@ -1,7 +1,7 @@
 import SwiftUI
 import AVFoundation
 
-// video with no buttons or controls
+// A video with no buttons or controls
 struct VideoView: UIViewRepresentable {
     let player: AVPlayer
 
@@ -21,4 +21,3 @@ struct VideoView: UIViewRepresentable {
         view.playerLayer.player = player
     }
 }
-

@@ -8,17 +8,18 @@ struct Stage: Decodable { let screens: [StageScreen]; let activities: [Activity]
 struct Activity: Decodable { let id: String; let type: String }
 
 enum ScreenType: String, Decodable { case images, grid, video, audio }
+
 struct StageScreen: Decodable {
     let type: ScreenType
     let items: [Picture]?
-    let audio: String?
+    let audio: AudioList?
     let video: String?
     let highlight_seconds: Double?
 }
 
 struct Picture: Decodable {
     let image: String
-    let audio: String?
+    let audio: AudioList?
     let highlight: Ring?
 }
 
@@ -39,5 +40,19 @@ enum DataLoader {
     static func load() throws -> AppData {
         guard let url = fileURL("appData.json") else { throw CocoaError(.fileNoSuchFile) }
         return try JSONDecoder().decode(AppData.self, from: Data(contentsOf: url))
+    }
+}
+
+// "audio" can be one name or a list of names
+struct AudioList: Decodable {
+    let names: [String]
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if let one = try? value.decode(String.self) {
+            names = [one]
+        } else {
+            names = try value.decode([String].self)
+        }
     }
 }

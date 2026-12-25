@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Full-screen break between stages, with decorations that move in place
 struct DividerView: View {
     let divide: Divide
 
@@ -9,6 +10,7 @@ struct DividerView: View {
             ZStack {
                 Color(hex: divide.background)
 
+                // the square-paper lines
                 Path { path in
                     for x in stride(from: size.width * 0.1, to: size.width, by: size.width * 0.1) {
                         path.move(to: CGPoint(x: x, y: 0))
@@ -43,6 +45,7 @@ struct MovingDecoration: View {
                 .resizable()
                 .scaledToFit()
                 .rotationEffect(.degrees(angle))
+                .offset(y: item.motion == "bounce" && moved ? -20 : 0)
                 .onAppear {
                     withAnimation(animation) { moved = true }
                 }
@@ -51,8 +54,8 @@ struct MovingDecoration: View {
 
     private var angle: Double {
         switch item.motion {
-        case "spin": return moved ? 40 : 0
-        case "wiggle": return moved ? 0.3 : -1
+        case "spin": return moved ? 360 : 0
+        case "wiggle": return moved ? 5 : -5
         default: return 0
         }
     }
@@ -63,6 +66,7 @@ struct MovingDecoration: View {
             : .easeInOut(duration: 0.8).repeatForever(autoreverses: true)
     }
 }
+
 #Preview(traits: .landscapeLeft) {
     if let data = try? DataLoader.load() {
         DividerView(divide: data.divider)
