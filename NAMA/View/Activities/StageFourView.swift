@@ -57,7 +57,7 @@ struct StageFourOptionCard<Content: View>: View {
                 .background(Color.white, in: .rect(cornerRadius: StageFourMetrics.cardRadius))
         }
         .buttonStyle(.plain)
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 200)
+        .aspectRatio(4.0 / 3.0, contentMode: .fit) // same shape as the pictures
+        .frame(maxWidth: 360)
     }
 }

@@ -196,9 +196,9 @@
                 {
                   "image": "sinkWithhandSoap.png",
                   "highlight": {
-                    "x": 0.5,
-                    "y": 0.5,
-                    "size": 0.25
+                    "x": 0.193,
+                    "y": 0.343,
+                    "size": 0.3
                   }
                 }
               ],
@@ -324,9 +324,9 @@
                 {
                   "image": "sinkWithToothpaste.tiff",
                   "highlight": {
-                    "x": 0.5,
-                    "y": 0.5,
-                    "size": 0.25
+                    "x": 0.287,
+                    "y": 0.466,
+                    "size": 0.36
                   }
                 }
               ],
