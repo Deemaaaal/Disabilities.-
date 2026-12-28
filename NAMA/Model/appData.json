@@ -1,4 +1,8 @@
 {
+  "avatars": {
+    "boy": ["boy_icon.png"],
+    "girl": ["girl_icon.png"]
+  },
   "highlight_color": "#DD88C1",
   "objects": [
     {

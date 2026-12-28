@@ -33,9 +33,9 @@ final class StagePlayer: ObservableObject {
     private var speakers: [AVAudioPlayer] = []
     private var video: AVPlayer?
     private var solved = false
-    private var inBackground = false
 
     func run(profile: ChildProfile, finished: () -> Void) async {
+        try? AVAudioSession.sharedInstance().setCategory(.playback)
         let data: AppData
         do { data = try DataLoader.load() }
         catch { media = .message("JSON problem: \(error)"); return }
@@ -73,7 +73,7 @@ final class StagePlayer: ObservableObject {
     }
 
     func choose(_ name: String, quiz: Quiz) {
-        if name == quiz.answer { solved = true } else { Task { await startVoice(["try_again.mp3"]) } }
+        if name == quiz.answer { solved = true } else { startVoice(["try_again.mp3"]) }
     }
 
     func stop() {
@@ -81,24 +81,15 @@ final class StagePlayer: ObservableObject {
         video?.pause()
     }
 
-    // silences everything while the app is in the background, resumes the video on return
-    func setBackground(_ background: Bool) {
-        inBackground = background
-        if background {
-            stop()
-        } else if case .video = media {
-            video?.play()
-        }
-    }
-
     private func ask(_ id: String, level: Level?) async {
         guard let quiz = Quiz.load(id) else {
             media = .message("No activity: \(id)"); await pause(3); return
         }
-        let wrong = quiz.wrong
+        // level 1: two choices, level 2: three choices
+        let wrong = quiz.wrong.prefix(level == .second ? 2 : 1)
         solved = false
         media = .quiz(quiz, choices: ([quiz.answer] + wrong).shuffled())
-        await startVoice([quiz.question_audio])
+        startVoice([quiz.question_audio])
         while !solved && !Task.isCancelled { await pause(0.2) }
     }
 
@@ -113,7 +104,7 @@ final class StagePlayer: ObservableObject {
         case 3: sounds = ["good_job.mp3"]              // balloons
         default: sounds = ["clap.mp3", excellent]      // final
         }
-        await pause(max(4, await startVoice(sounds)))
+        await pause(max(4, startVoice(sounds)))
     }
 
     private func play(_ screen: StageScreen) async {
@@ -121,7 +112,7 @@ final class StagePlayer: ObservableObject {
         let items = screen.items ?? []
         switch screen.type {
         case .images:
-            let length = await startVoice(audio)
+            let length = startVoice(audio)
             for item in items {
                 if Task.isCancelled { return }
                 media = .picture(item)
@@ -131,10 +122,10 @@ final class StagePlayer: ObservableObject {
             for (index, item) in items.enumerated() {
                 if Task.isCancelled { return }
                 media = .grid(items, highlighted: index)
-                await pause(max(screen.highlight_seconds ?? 5, await startVoice(item.audio?.names ?? [])))
+                await pause(max(screen.highlight_seconds ?? 5, startVoice(item.audio?.names ?? [])))
             }
         case .audio:
-            await pause(await startVoice(audio) + 0.5)
+            await pause(startVoice(audio) + 0.5)
         case .video:
             guard let name = screen.video, let url = DataLoader.fileURL(name) else {
                 media = .message(screen.video ?? "video missing"); await pause(3); return
@@ -142,9 +133,9 @@ final class StagePlayer: ObservableObject {
             let item = AVPlayerItem(url: url)
             let player = AVPlayer(playerItem: item)
             video = player
-            player.isMuted = await startVoice(audio) > 0
+            player.isMuted = startVoice(audio) > 0
             media = .video(player)
-            if !inBackground { player.play() }
+            player.play()
             while item.status != .failed && !Task.isCancelled {
                 let length = item.duration.seconds
                 if length.isFinite && item.currentTime().seconds >= length - 0.1 { break }
@@ -154,12 +145,8 @@ final class StagePlayer: ObservableObject {
     }
 
     @discardableResult
-    private func startVoice(_ names: [String]) async -> Double {
+    private func startVoice(_ names: [String]) -> Double {
         speakers.forEach { $0.stop() }
-        speakers = []
-        if inBackground { return 0 }
-        await AudioSession.activate()
-        if inBackground || Task.isCancelled { return 0 }
         speakers = names.compactMap { name in
             DataLoader.fileURL(name).flatMap { try? AVAudioPlayer(contentsOf: $0) }
         }

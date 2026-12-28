@@ -11,7 +11,6 @@ extension Color {
                   opacity: 1)
     }
 
-    // for colors written in the JSON, such as "#DD88C1"
     init(hex: String) {
         self.init(hex: UInt32(hex.replacingOccurrences(of: "#", with: ""), radix: 16) ?? 0)
     }

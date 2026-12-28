@@ -10,14 +10,24 @@ struct SettingsView: View {
             PatternHeader { PhotoRing(photo: profile.photo) }
 
             VStack(spacing: 22) {
+                // above the list, on the right
+                tip.frame(maxWidth: .infinity, alignment: .leading)
                 ForEach(viewModel.items) { item in row(item) }
             }
             .frame(maxWidth: 750)
             .padding(.horizontal, 32)
-            .padding(.top, 80)
+            .padding(.top, 32)
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(edges: .top)
+    }
+
+    // both tips behind one icon
+    private var tip: some View {
+        InfoTip(tips: [
+            "للعودة إلى الإعدادات: أثناء المراحل اضغط مطولاً على الشاشة، ثم اضغط على الإعدادات أعلى اليمين",
+            "لقفل التطبيق على الطفل: فعّل «الوصول الموجّه» من إعدادات الجهاز، ثم اضغط الزر العلوي ثلاث مرات"
+        ])
     }
 
     private func row(_ item: SettingsItem) -> some View {

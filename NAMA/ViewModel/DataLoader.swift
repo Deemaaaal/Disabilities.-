@@ -1,6 +1,7 @@
 import Foundation
 
-struct AppData: Decodable { let highlight_color: String; let objects: [LearningObject]; let divider: Divide }
+struct AppData: Decodable { let highlight_color: String; let objects: [LearningObject]; let divider: Divide; let avatars: Avatars? }
+struct Avatars: Decodable { let boy: [String]; let girl: [String] }
 struct Divide: Decodable { let seconds: Double; let background: String; let grid: String; let items: [Decoration] }
 struct Decoration: Decodable { let image: String; let x: Double; let y: Double; let width: Double; let motion: String }
 struct LearningObject: Decodable { let id: String; let stages: [Stage] }

@@ -13,7 +13,7 @@
     "answer": "bathroom.jpg",
     "wrong": [
       "bedroom.jpg",
-      "kitchen.jpg"
+      "living room.jpg"
     ],
     "question_audio": "wherebrush.mp3"
   },
@@ -40,7 +40,7 @@
     "answer": "bathroom.jpg",
     "wrong": [
       "bedroom.jpg",
-      "kitchen.jpg"
+      "living room.jpg"
     ],
     "question_audio": "place_soap.mp3"
   },
@@ -67,7 +67,7 @@
     "answer": "bathroom.jpg",
     "wrong": [
       "bedroom.jpg",
-      "kitchen.jpg"
+      "living room.jpg"
     ],
     "question_audio": "placepaste.mp3"
   },

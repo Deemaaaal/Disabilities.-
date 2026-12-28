@@ -7,7 +7,6 @@ struct StageView: View {
     @StateObject private var player = StagePlayer()
     @State private var showGear = false
     @AppStorage("backgroundColor") private var background = "#FFFFFF"
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ZStack {
@@ -36,7 +35,6 @@ struct StageView: View {
         .statusBarHidden()
         .task { await player.run(profile: profile, finished: finished) }
         .onDisappear { player.stop() }
-        .onChange(of: scenePhase) { _, phase in player.setBackground(phase == .background) }
     }
 
     @ViewBuilder private var content: some View {
@@ -53,7 +51,7 @@ struct StageView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24))
                 .padding(40)
         case .quiz(let quiz, let choices):
-            ActivityView(quiz: quiz, choices: choices, showsQuestion: profile.level != .second) { player.choose($0, quiz: quiz) }
+            ActivityView(quiz: quiz, choices: choices, showsQuestion: false) { player.choose($0, quiz: quiz) }
         case .celebration(let number):
             CelebrationScreen(number: number, photo: profile.photo)
         case .divider(let divide):
