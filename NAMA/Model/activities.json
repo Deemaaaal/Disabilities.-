@@ -28,7 +28,7 @@
   },
   "soap_activity1": {
     "image": "soap.tiff",
-    "answer": "soap.tiff",
+    "answer": "orangesoap.jpeg",
     "wrong": [
       " Pencil .png",
       "hair_brush.png"
@@ -55,7 +55,7 @@
   },
   "toothpaste_activity1": {
     "image": "toothpaste.tiff",
-    "answer": "toothpaste.tiff",
+    "answer": "pinktoothpaste.png",
     "wrong": [
       "spoon.png",
       "Glasses.png"
