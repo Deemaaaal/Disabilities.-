@@ -8,9 +8,10 @@ struct PictureView: View {
     var body: some View {
         if let url = DataLoader.fileURL(picture.image),
            let image = UIImage(contentsOfFile: url.path) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
+            // every picture fills the same 4:3 shape, wide ones lose a bit of their sides
+            Color.clear
+                .aspectRatio(4.0 / 3.0, contentMode: .fit)
+                .overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
                 .clipShape(RoundedRectangle(cornerRadius: 24)) // rounded corners
                 .overlay {
                     if let ring = picture.highlight {
