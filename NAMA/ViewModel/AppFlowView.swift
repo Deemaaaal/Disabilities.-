@@ -1,7 +1,24 @@
 import SwiftUI
 import AVFoundation
 
-enum Route { case registration, goal, start, stages, settings, personalInfo, editGoal, performance, colors }
+enum Route {
+    case registration, goal, start, stages, settings, personalInfo, editGoal, performance, colors
+
+    // the instruction in the corner of each page
+    var hint: String {
+        switch self {
+        case .registration: "أكمل بيانات الطفل ثم اضغط التالي"
+        case .goal: "اختر العنصر وعدد مرات التكرار ثم اضغط ابدأ"
+        case .start: "اضغط على صورة الطفل لبدء الدرس"
+        case .stages: "اضغط مطولًا لثانيتين لفتح الإعدادات"
+        case .settings: "اختر ما تريد تعديله"
+        case .personalInfo: "عدّل معلومات الطفل ثم اضغط حفظ"
+        case .editGoal: "غيّر الهدف ثم اضغط حفظ"
+        case .performance: "تابع المراحل التي أكملها الطفل"
+        case .colors: "اختر ألوان الدرس"
+        }
+    }
+}
 
 struct AppFlowView: View {
     @State private var profile: ChildProfile
@@ -19,6 +36,7 @@ struct AppFlowView: View {
 
     var body: some View {
         screen
+            .cornerHint(route.hint, ownStrip: route == .stages)
             .environment(profile)
             .environment(\.layoutDirection, .rightToLeft)
             .preferredColorScheme(.light)

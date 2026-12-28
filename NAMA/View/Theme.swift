@@ -46,6 +46,20 @@ extension View {
         background(Color.appGray, in: .rect(cornerRadius: radius))
     }
 
+    /// Small instruction in the bottom corner. `ownStrip` gives it its own space, so it never covers the lesson.
+    @ViewBuilder func cornerHint(_ text: String, ownStrip: Bool) -> some View {
+        let hint = Label(text, systemImage: "info.circle")
+            .font(.itemName).foregroundStyle(Color.appInk)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(.white.opacity(0.9), in: .rect(cornerRadius: 16))
+            .allowsHitTesting(false)
+        if ownStrip {
+            safeAreaInset(edge: .bottom, alignment: .leading, spacing: 0) { hint.padding(.horizontal, 16) }
+        } else {
+            overlay(alignment: .bottomLeading) { hint.frame(maxWidth: 180, alignment: .leading).padding(8) }
+        }
+    }
+
     /// Keeps `size` equal to the whole screen (the keyboard doesn't change it), so pages can fit every iPad.
     func readScreen(_ size: Binding<CGSize>) -> some View {
         background(Color.clear.ignoresSafeArea().onGeometryChange(for: CGSize.self) { $0.size } action: { size.wrappedValue = $0 })
