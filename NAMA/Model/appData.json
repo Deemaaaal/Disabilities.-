@@ -13,7 +13,7 @@
           "screens": [
             {
               "type": "images",
-              "audio": "s1.mp3",
+              "audio": "toothbrush.mp3",
               "items": [
                 {
                   "image": "toothbrush.jpeg"
@@ -31,7 +31,7 @@
                 },
                 {
                   "image": "blacktoothbrush.jpeg",
-                  "audio": "s1.mp3"
+                  "audio": "toothbrush.mp3"
                 },
                 {
                   "image": "purpletoothbrush.jpeg",
